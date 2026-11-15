@@ -76,51 +76,6 @@
     else { vis = true; raf = requestAnimationFrame(loop); }
   });
 
-  /* orbit: ring flows with the page (no pinning) and spills over neighbouring blocks */
-  (function () {
-    var sec = $("#orbit"); if (!sec) return;
-    var host = $(".orbit-stick", sec), cv = $(".orbit-cv", sec), ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var visible = false, raf = 0, t0 = performance.now(), tt = 0.5, e = 1;
-    function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function read() {
-      var r = host.getBoundingClientRect(), vh = window.innerHeight;
-      var t = (vh - r.top) / (vh + r.height); tt = Math.max(0, Math.min(1, t));
-      e = Math.pow(Math.sin(Math.PI * tt), 0.7);
-    }
-    function draw(now) {
-      var time = (now - t0) / 1000, cx = W / 2, cy = H / 2, base = Math.min(W, 1000) * 0.46;
-      ctx.clearRect(0, 0, W, H);
-      var rings = [{ r: 1.00, n: 90, l: 16, s: 1 }, { r: 1.24, n: 110, l: 11, s: -1 }, { r: 1.50, n: 130, l: 7, s: 1 }, { r: 1.80, n: 150, l: 4, s: -1 }];
-      var grow = 0.62 + tt * 0.8;
-      rings.forEach(function (g, gi) {
-        var rad = base * g.r * grow, rot = (tt * 3.2 + time * 0.03) * g.s, a = Math.max(0, Math.min(1, e * 1.25 - gi * 0.08));
-        for (var i = 0; i < g.n; i++) {
-          var ang = rot + i / g.n * Math.PI * 2, c = Math.cos(ang), s = Math.sin(ang);
-          var pulse = 0.55 + 0.45 * Math.sin(ang * 3 + time * 0.8 + gi);
-          ctx.strokeStyle = "rgba(255,255,255," + ((0.08 + 0.5 * pulse * a) * (1 - gi * 0.16)).toFixed(3) + ")";
-          ctx.lineWidth = gi === 0 ? 1.6 : 1.1;
-          ctx.beginPath(); ctx.moveTo(cx + c * rad, cy + s * rad); ctx.lineTo(cx + c * (rad + g.l * (0.6 + e)), cy + s * (rad + g.l * (0.6 + e))); ctx.stroke();
-        }
-      });
-      var dots = 80, dr = base * 2.1 * grow;
-      for (var k = 0; k < dots; k++) { var an = k / dots * Math.PI * 2 - time * 0.04; ctx.fillStyle = "rgba(255,255,255," + ((0.1 + 0.2 * Math.abs(Math.sin(k * 1.7 + time))) * e).toFixed(3) + ")"; ctx.fillRect(cx + Math.cos(an) * dr, cy + Math.sin(an) * dr, 1.6, 1.6); }
-    }
-    function frame(now) {
-      raf = 0; read();
-      sec.style.setProperty("--p", e.toFixed(3)); sec.style.setProperty("--t", tt.toFixed(3)); draw(now);
-      if (visible) raf = requestAnimationFrame(frame);
-    }
-    function start() { if (!raf) raf = requestAnimationFrame(frame); }
-    size();
-    if (reduce) { tt = 0.5; e = 1; sec.style.setProperty("--p", "1"); sec.style.setProperty("--t", ".5"); draw(performance.now()); return; }
-    read(); sec.style.setProperty("--p", e.toFixed(3)); sec.style.setProperty("--t", tt.toFixed(3)); draw(performance.now());
-    window.addEventListener("resize", function () { size(); read(); draw(performance.now()); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: "60% 0px" }).observe(host);
-    } else { visible = true; start(); }
-  })();
-
   /* ===== scroll effects ===== */
   (function () {
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -338,7 +293,7 @@
   var q = $("#quizform");
   if (q) {
     var steps = $$(".qstep", q), bars = $$(".qbar i", q), cur = 0;
-    var P = { landing: 15000, shop: 35000, shopFree: 20, shopExtra: 500, card: 350, rush: 30000, en: 4000, art: 3000, city: 3000, place: 1500 };
+    var P = { landing: 15000, shop: 35000, shopFree: 20, shopExtra: 500, card: 350, rush: 30000, en: 4000, art: 3000, city: 3000, place: 1500, logo: 3000 };
     var prepay = +q.getAttribute("data-prepay") || 5000;
     var st = { type: "landing", qty: 10, shopFrom: false, xart: 1, xplace: 1, xcity: 1, addCards: false, addQty: 20 };
     var out = { sum: $(".sum", q), list: $(".qlist", q), pre: $(".qpre", q), note: $(".qnote", q) };
@@ -347,6 +302,7 @@
     function calc() {
       var t = (q.elements.type.value) || "landing", total = 0, from = false, rows = [];
       st.type = t;
+      var solo = (t === "card" || t === "logo");
       var qty = +q.elements.qty.value || 1;
       $("#qty-out", q).textContent = qty;
       var aq = +q.elements.addqty.value || 1; $("#addqty-out", q).textContent = aq;
@@ -357,9 +313,11 @@
         total = P.shop; rows.push([lab("rShop"), fmt(P.shop)]); rows.push([lab("rSkus"), String(sk)]);
         if (ex > 0) { total += ex * P.shopExtra; rows.push([lab("rMore"), ex + " × " + fmt(P.shopExtra)]); }
       }
+      if (t === "logo") { total = P.logo; rows.push([lab("rLogo"), fmt(P.logo)]); }
       if (t === "card") { total = P.card * qty; rows.push([lab("rCards"), qty + " × " + fmt(P.card)]); }
-      if (t !== "card" && q.elements.addcards.checked) { total += P.card * aq; rows.push([lab("rAddCards"), aq + " × " + fmt(P.card)]); }
-      if (t !== "card") {
+      if (!solo && q.elements.addcards.checked) { total += P.card * aq; rows.push([lab("rAddCards"), aq + " × " + fmt(P.card)]); }
+      if (!solo) {
+        if (q.elements.xlogo.checked) { total += P.logo; rows.push([lab("rLogo"), fmt(P.logo)]); }
         if (q.elements.xen.checked) { total += P.en; rows.push([lab("rEn"), fmt(P.en)]); }
         if (q.elements.xart.checked) { total += P.art * st.xart; rows.push([lab("rArt"), st.xart + " × " + fmt(P.art)]); }
         if (q.elements.xplace.checked) { total += P.place * st.xplace; rows.push([lab("rPlace"), st.xplace + " × " + fmt(P.place)]); }
@@ -369,15 +327,15 @@
       out.list.innerHTML = rows.map(function (r) { return "<dt></dt><dd></dd>"; }).join("");
       var dts = $$("dt", out.list), dds = $$("dd", out.list);
       rows.forEach(function (r, i) { dts[i].textContent = r[0] + ":"; dds[i].textContent = r[1]; });
-      if (t === "card") { out.pre.hidden = true; out.note.hidden = false; } else { out.pre.hidden = false; out.note.hidden = true; cnt($(".pv", out.pre), fmt(prepay)); }
+      if (solo) { out.pre.hidden = true; out.note.hidden = false; } else { out.pre.hidden = false; out.note.hidden = true; cnt($(".pv", out.pre), fmt(prepay)); }
       st.total = total; st.from = from; st.rows = rows;
-      var vol = $(".qvol", q); if (vol) vol.hidden = !(t !== "card" && ((q.elements.xart.checked && st.xart > 30) || (q.elements.xplace.checked && st.xplace > 30) || (q.elements.xcity.checked && st.xcity > 30)));
+      var vol = $(".qvol", q); if (vol) vol.hidden = !(!solo && ((q.elements.xart.checked && st.xart > 30) || (q.elements.xplace.checked && st.xplace > 30) || (q.elements.xcity.checked && st.xcity > 30)));
       var qt = $(".qterm", q); if (qt) qt.textContent = qt.getAttribute(t === "rush" ? "data-t24" : "data-t3");
       q.classList.toggle("is-rush", t === "rush");
       /* toggle conditional blocks */
       $$("[data-for]", q).forEach(function (b) { b.hidden = b.getAttribute("data-for").split(" ").indexOf(t) < 0; });
-      $("#addcards-box", q).hidden = (t === "card");
-      $("#addqty-box", q).hidden = !(t !== "card" && q.elements.addcards.checked);
+      $("#addcards-box", q).hidden = solo;
+      $("#addqty-box", q).hidden = !(!solo && q.elements.addcards.checked);
     }
     function show(n) {
       cur = Math.max(0, Math.min(steps.length - 1, n));
@@ -394,7 +352,7 @@
     $$("input[name=xart],input[name=xplace],input[name=xcity]", q).forEach(function (i) { i.addEventListener("change", function () { $(".stp[data-k=" + i.name + "]", q).hidden = !i.checked; }); });
     var nb = $("[data-none]", q);
     if (nb) nb.addEventListener("click", function () {
-      ["xen", "xart", "xplace", "xcity", "addcards"].forEach(function (n) { q.elements[n].checked = false; });
+      ["xlogo", "xen", "xart", "xplace", "xcity", "addcards"].forEach(function (n) { q.elements[n].checked = false; });
       $$(".stp", q).forEach(function (b) { b.hidden = true; });
       calc(); show(cur + 1); track("quiz_step_" + (cur + 1));
     });
@@ -411,7 +369,7 @@
       if (!name || !contact || !q.elements.agree.checked) { msg.className = "msg err"; msg.textContent = T.req; return; }
       if (q.elements.website.value || Date.now() - qts < 2500) { msg.className = "msg ok"; msg.textContent = T.sent; return; }
       var lines = st.rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
-      var text = "Фиксация цены (квиз) dmitry-web.ru\nИмя: " + name + "\nКонтакт: " + contact + "\n" + lines + "\nИтого: " + (st.from ? "от " : "") + fmt(st.total) + (st.type !== "card" ? "\nПредоплата: " + fmt(prepay) : "") + "\nКомментарий: " + (q.elements.comment.value || "-");
+      var text = "Фиксация цены (квиз) dmitry-web.ru\nИмя: " + name + "\nКонтакт: " + contact + "\n" + lines + "\nИтого: " + (st.from ? "от " : "") + fmt(st.total) + ((st.type !== "card" && st.type !== "logo") ? "\nПредоплата: " + fmt(prepay) : "") + "\nКомментарий: " + (q.elements.comment.value || "-");
       btn.disabled = true;
       sendLead({ kind: "quiz", name: name, contact: contact, message: q.elements.comment.value, page: location.href, website: "", text: text, total: st.total, t: Date.now() - qts }, function (ok) {
         btn.disabled = false;
