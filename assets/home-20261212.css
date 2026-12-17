@@ -1445,12 +1445,20 @@ a.lm:hover, button.lm:hover, .btn.ghost.lm:hover { border-color: rgba(255, 255, 
     display: flex;
     flex-direction: column;
     min-height: 0;
+    gap: 6px;
   }
+  #quiz .cm.cm-v2 .cm-comment .cm-lbl { flex: none; }
   #quiz .cm.cm-v2 .cm-comment textarea,
   #quiz .cm.cm-v2 .cm-fields textarea {
-    flex: 1 1 auto;
-    height: 100%;
-    min-height: 0;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 72px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #quiz .cm.cm-v2 .cm-fields .agree {
+    margin-top: 12px;
+    align-self: start;
   }
 }
 @media (max-width: 800px) and (max-height: 700px) {
