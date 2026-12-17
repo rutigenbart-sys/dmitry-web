@@ -1356,7 +1356,7 @@ a.lm:hover, button.lm:hover, .btn.ghost.lm:hover { border-color: rgba(255, 255, 
   #quiz .cm.cm-v2 .cm-fields { gap: 4px; padding: 8px; }
   #quiz .cm.cm-v2 .cm-fields textarea { min-height: 28px; }
   #quiz .cm.cm-v2 .cm-fields input,
-  #quiz .cm.cm-v2 .cm-fields textarea { padding: 6px 10px; }
+  #quiz .cm.cm-v2 .cm-fields textarea { padding: 6px 8px; font-size: 13px; }
   #quiz .cm.cm-v2 .cm-lbl { margin-bottom: 2px; }
   #quiz .cm.cm-v2 .cm-strip { padding: 8px 10px; }
   #quiz .cm.cm-v2 .qstep .sub { margin-bottom: 2px; }
