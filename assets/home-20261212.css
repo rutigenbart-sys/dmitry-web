@@ -1361,3 +1361,77 @@ a.lm:hover, button.lm:hover, .btn.ghost.lm:hover { border-color: rgba(255, 255, 
   #quiz .cm.cm-v2 .cm-strip { padding: 8px 10px; }
   #quiz .cm.cm-v2 .qstep .sub { margin-bottom: 2px; }
 }
+@media (max-width: 800px) {
+  #quiz.sec {
+    position: relative;
+    z-index: 95;
+    box-sizing: border-box;
+    height: calc(100svh - var(--hh) - 12px);
+    min-height: calc(100svh - var(--hh) - 12px);
+    max-height: calc(100svh - var(--hh) - 12px);
+    padding: 8px !important;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    scroll-margin-top: 0;
+  }
+  .fab { z-index: 50; }
+  #quiz .cm-overlay {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    width: 100%;
+  }
+  #quiz .cm.cm-v2 {
+    flex: 1 1 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    border-radius: 22px;
+  }
+  #quiz .cm.cm-v2 .cm-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #quiz .cm.cm-v2 .qstep.on {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 8px;
+  }
+  #quiz .cm.cm-v2 .qstep.on .cm-cards {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    align-content: stretch;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  #quiz .cm.cm-v2 .cm-format,
+  #quiz .cm.cm-v2 .qstep.on .cm-card {
+    height: 100%;
+    min-height: 0;
+  }
+  #quiz .cm.cm-v2 .cm-format .cm-term { display: inline; font-size: 11px; }
+  #quiz .cm.cm-v2 .cm-strip { align-items: center; }
+  #quiz .cm.cm-v2 .cm-strip-text { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #quiz .cm.cm-v2 .cm-fields input { font-size: 13px; }
+  #quiz .cm.cm-v2 .qstep.on .cm-fields {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+  #quiz .cm.cm-v2 .cm-comment {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  #quiz .cm.cm-v2 .cm-comment textarea,
+  #quiz .cm.cm-v2 .cm-fields textarea {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+  }
+}
