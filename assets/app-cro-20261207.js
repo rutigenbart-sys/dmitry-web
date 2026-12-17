@@ -426,7 +426,7 @@
     var steps = $$(".qstep", q), bars = $$(".qbar i", q), cur = 0;
     var P = { landing: 15000, shop: 35000, shopFree: 20, shopExtra: 500, card: 350, rush: 30000, en: 5000, art: 3000, place: 1500, logo: 5000, admin: 10000 };
     var prepay = 0;
-    var st = { type: "landing", skus: 20, xart: 1, xplace: 1, addcards: 1, maintenance: 1 };
+    var st = { type: "landing", skus: 20, xart: 0, xplace: 0, addcards: 0, maintenance: 1 };
     var out = { sum: $(".sum", q), list: $(".qlist", q), pre: $(".qpre", q), note: $(".qnote", q) };
     function cnt(el, t) { if (el && el.getAttribute("data-live") && window.DWcount) window.DWcount(el, t); else if (el) el.textContent = t; }
     function lab(n) { var el = $("[data-lab=" + n + "]", q); return el ? el.textContent : n; }
@@ -466,12 +466,12 @@
         var dts = $$("dt", out.list), dds = $$("dd", out.list);
         rows.forEach(function (r, i) { dts[i].textContent = r[0] + ":"; dds[i].textContent = r[1]; });
       }
+      var nOpt = ["xen", "xadmin", "xlogo", "addcards", "xart", "maintenance"].reduce(function (n, k) { return n + (q.elements[k] && q.elements[k].checked ? 1 : 0); }, 0);
+      function optWord(n) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "опция"; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "опции"; return "опций"; }
       var mainLine = $(".cm-mainline", q);
-      if (mainLine && rows.length) {
-        var nOpt = ["xen", "xadmin", "xlogo", "addcards", "xart", "maintenance"].reduce(function (n, k) { return n + (q.elements[k] && q.elements[k].checked ? 1 : 0); }, 0);
-        function optWord(n) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "опция"; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "опции"; return "опций"; }
-        mainLine.textContent = rows[0][0] + (nOpt ? " + " + nOpt + " " + optWord(nOpt) : "") + ": ~" + fmt(total);
-      }
+      if (mainLine && rows.length) mainLine.textContent = rows[0][0];
+      var strip = $(".cm-strip-text", q);
+      if (strip && rows.length) strip.textContent = rows[0][0] + " · " + (nOpt ? "+" + nOpt + " " + optWord(nOpt) : "без доп. опций");
       var preLine = $(".cm-preline", q);
       if (preLine) preLine.textContent = "Предоплата 50% — " + fmt(prepay);
       if (out.pre) { out.pre.hidden = false; cnt($(".pv", out.pre), fmt(prepay)); }
@@ -530,8 +530,9 @@
     var nb = $("[data-none]", q);
     if (nb) nb.addEventListener("click", function () {
       ["xlogo", "xadmin", "xen", "xart", "xplace", "addcards", "maintenance"].forEach(function (n) { if (q.elements[n]) q.elements[n].checked = false; });
-      st.xart = st.xplace = st.addcards = st.maintenance = 1;
-      $$(".stp", q).forEach(function (b) { b.hidden = true; $("output", b).textContent = "1"; });
+      st.xart = st.addcards = st.xplace = 0; st.maintenance = 1;
+      $$(".stp", q).forEach(function (b) { b.hidden = true; var o = $("output", b); if (o) o.textContent = "1"; });
+      ["neuroHint", "articlesHint"].forEach(function (id) { var h = document.getElementById(id); if (h) h.hidden = false; });
       calc(); show(cur + 1); track("quiz_step_" + (cur + 1));
     });
     q.addEventListener("change", calc);
@@ -570,7 +571,7 @@
           if (typeof window.ym === "function") { window.ym(METRIKA_ID, "reachGoal", "form_submit"); } // ЗАМЕНИТЕ 114036897 НА НОМЕР ВАШЕЙ МЕТРИКИ ПРИ СМЕНЕ СЧЁТЧИКА
           if (window.DmitryWebAnalytics && typeof window.DmitryWebAnalytics.leadAccepted === "function") { window.DmitryWebAnalytics.leadAccepted(q); }
           q.reset();
-          st.xart = st.xplace = st.addcards = st.maintenance = 1;
+          st.xart = st.addcards = st.xplace = 0; st.maintenance = 1;
           $$(".stp", q).forEach(function (b) { b.hidden = true; var o = $("output", b); if (o) o.textContent = "1"; });
           ["neuroHint", "articlesHint"].forEach(function (id) { var h = d.getElementById(id); if (h) h.hidden = false; });
           calc(); show(0);
