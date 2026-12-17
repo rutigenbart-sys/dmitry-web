@@ -1260,8 +1260,40 @@ a.lm:hover, button.lm:hover, .btn.ghost.lm:hover { border-color: rgba(255, 255, 
   color: #fff;
 }
 #quiz .cm.cm-v2 .cm-skus { margin-top: 8px; }
+#quiz.sec {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 72px 24px !important;
+  overflow-x: clip;
+}
+#quiz .cm-overlay { width: 100%; max-width: 100%; }
+#quiz .cm.cm-v2 {
+  width: min(1400px, 100%) !important;
+  max-width: 100% !important;
+}
+#quiz .cm.cm-v2 .cm-card,
+#quiz .cm.cm-v2 .cm-copy,
+#quiz .cm.cm-v2 .cm-copy b,
+#quiz .cm.cm-v2 .cm-card-foot,
+#quiz .cm.cm-v2 .cm-cost {
+  min-width: 0;
+}
+#quiz .cm.cm-v2 .cm-copy b,
+#quiz .cm.cm-v2 .cm-copy small { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 800px) {
-  #quiz .cm.cm-v2 { padding: 12px 10px; gap: 8px; border-radius: 22px; }
+  #quiz.sec {
+    min-height: calc(100svh - var(--hh));
+    padding: 6px 8px !important;
+    display: flex;
+    align-items: center;
+  }
+  #quiz .cm.cm-v2 {
+    padding: 8px;
+    gap: 6px;
+    border-radius: 18px;
+    max-height: calc(100svh - var(--hh) - 12px);
+  }
   #quiz .cm.cm-v2 .qbar i span,
   #quiz .cm.cm-v2 .cm-badge,
   #quiz .cm.cm-v2 .cm-perks,
@@ -1294,4 +1326,38 @@ a.lm:hover, button.lm:hover, .btn.ghost.lm:hover { border-color: rgba(255, 255, 
   #quiz .cm.cm-v2 .cm-go,
   #quiz .cm.cm-v2 .cm-submit { flex: 1 1 auto; min-width: 0; width: auto; }
   #quiz .cm.cm-v2 .qty-control button { width: 22px; height: 22px; }
+  #quiz .cm.cm-v2 .qbar { margin-bottom: 2px; }
+  #quiz .cm.cm-v2 .qstep h3 { font-size: 18px; }
+  #quiz .cm.cm-v2 .qstep .sub { font-size: 11px; margin-bottom: 6px; }
+  #quiz .cm.cm-v2 .cm-cards { gap: 6px; }
+  #quiz .cm.cm-v2 .qstep:nth-child(2) .cm-card { padding: 8px; gap: 2px; border-radius: 14px; }
+  #quiz .cm.cm-v2 .qstep:nth-child(3) .cm-card { padding: 8px; gap: 4px; border-radius: 14px; }
+  #quiz .cm.cm-v2 .cm-copy b { font-size: 12px; line-height: 1.2; }
+  #quiz .cm.cm-v2 .cm-copy small { font-size: 10.5px; line-height: 1.2; }
+  #quiz .cm.cm-v2 .cm-ico { width: 24px; height: 24px; }
+  #quiz .cm.cm-v2 .cm-card-foot { margin-top: 6px; padding-top: 6px; }
+  #quiz .cm.cm-v2 .cm-cost { font-size: 12.5px; }
+  #quiz .cm.cm-v2 .qty-hint { font-size: 11px; }
+  #quiz .cm.cm-v2 .cm-fields { gap: 6px; }
+  #quiz .cm.cm-v2 .cm-field input,
+  #quiz .cm.cm-v2 .cm-field textarea { padding: 8px 10px; font-size: 13px; }
+  #quiz .cm.cm-v2 .cm-field textarea { min-height: 48px; }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  #quiz.sec { align-items: flex-start; padding-top: 4px !important; }
+  #quiz .cm.cm-v2 { gap: 4px; padding: 6px; }
+  #quiz .cm.cm-v2 .qstep h3 { font-size: 16px; }
+  #quiz .cm.cm-v2 .qstep .sub { margin-bottom: 2px; }
+  #quiz .cm.cm-v2 .cm-cards { gap: 4px; }
+  #quiz .cm.cm-v2 .qstep:nth-child(2) .cm-card,
+  #quiz .cm.cm-v2 .qstep:nth-child(3) .cm-card { padding: 6px; }
+  #quiz .cm.cm-v2 .cm-card-foot { margin-top: 4px; padding-top: 4px; }
+  #quiz .cm.cm-v2 .cm-foot { padding: 6px 8px; gap: 6px; }
+  #quiz .cm.cm-v2 .cm-fields { gap: 4px; padding: 8px; }
+  #quiz .cm.cm-v2 .cm-fields textarea { min-height: 28px; }
+  #quiz .cm.cm-v2 .cm-fields input,
+  #quiz .cm.cm-v2 .cm-fields textarea { padding: 6px 10px; }
+  #quiz .cm.cm-v2 .cm-lbl { margin-bottom: 2px; }
+  #quiz .cm.cm-v2 .cm-strip { padding: 8px 10px; }
+  #quiz .cm.cm-v2 .qstep .sub { margin-bottom: 2px; }
 }
